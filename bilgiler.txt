@@ -1,0 +1,21 @@
+﻿groq botu
+ahmetcan.sertce@gmail.comda
+
+gemini botu
+ahmetcansertce@hotmail.comda ama gmail hesabÄ±yla
+
+ahmetcansertce@hotmail.com
+*0629*x89 github ÅŸifre
+
+sunucu giriÅŸ powershell e yaz
+
+ssh -i $env:USERPROFILE\.ssh\id_ed25519_hetzner root@142.132.229.92
+
+
+telegram api
+8544872375:AAFDtQmupITpIGXp_pIC2TkyOPUjzY_5zVE
+
+KANAL ADI Furntr-SM
+https://t.me/+VeosFc3UVk03ZWVk
+
+BOT ADI FurntrBot

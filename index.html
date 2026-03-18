@@ -1,0 +1,24 @@
+﻿<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <!-- Disable referer headers to prevent strict CDNs (like IHA) from blocking images -->
+  <meta name="referrer" content="no-referrer" />
+  
+  <title>Furntr</title>
+  <script src="/config.js" defer></script>
+
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin />
+  <script>
+    // Critical LCP Optimization: Removed old Supabase pre-fetch. Now using local backend via API.
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

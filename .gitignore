@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.test
+.env.development
+
+# Runtime data
+public/uploads/
+uploads/
+backend/uploads/
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# nyc test coverage
+.nyc_output
+
+# Diagnostic and temporary scripts
+backend/*.js
+!backend/src/**
+backend/*.txt
+bot/*.js
+!bot/src/**
+*.bat
+*.sh
+*.sql
+*.log
+diag.cjs
+test-*.js
+check-*.js
+trigger_bot.js
+diagnose_news.js
+test_ai_visual.js
+check_visual_settings.js
+check_news_images.js
+check_status_full.js
+check_galleries.js
+check_latest.js
+check_mappings.js
+check_sources.js
+check_categories.js
+add_gundem_mappings.js
+verify_gallery.js
+create_bucket.js
+mimic-ad-logic.js
+load-config.js
+login-test.js
+update-layout-db.js
+update_summaries.js
+set-admin.js
+disable-surmanset.js
+check-schema.js
+check-rls.js
+diag_output.txt
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db

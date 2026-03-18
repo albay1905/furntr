@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Quill Alignment Fixes */
+.ql-align-center {
+  text-align: center;
+}
+
+.ql-align-right {
+  text-align: right;
+}
+
+.ql-align-left {
+  text-align: left;
+}
+
+.ql-align-justify {
+  text-align: justify;
+}
+
+/* Ensure images and videos inside paragraphs respect alignment */
+.ql-align-center img,
+.ql-align-center iframe {
+  display: inline-block;
+  margin: 0 auto;
+}
+
+.ql-align-right img,
+.ql-align-right iframe {
+  display: inline-block;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.ql-align-left img,
+.ql-align-left iframe {
+  display: inline-block;
+  margin-right: auto;
+  margin-left: 0;
+}
+
+
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Force Site Font on Scraped Content */
+/* This overrides inline styles that might come from scraped HTML */
+.prose * {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif !important;
+}
+
+/* Responsive Content Text Size */
+/* Mobile: Slightly bigger than original but readable */
+.prose p,
+.prose li,
+.prose h3,
+.prose h4,
+.prose div,
+.prose span {
+  font-size: 1.15rem !important;
+  /* ~18px Mobile */
+  line-height: 1.7 !important;
+}
+
+/* Desktop: Larger as requested */
+@media (min-width: 768px) {
+
+  .prose p,
+  .prose li,
+  .prose h3,
+  .prose h4,
+  .prose div,
+  .prose span {
+    font-size: 1.35rem !important;
+    /* ~22px Desktop */
+    line-height: 1.8 !important;
+  }
+}
+
+/* Spacing for subheadings inside content */
+.prose h2,
+.prose h3,
+.prose h4 {
+  display: block !important;
+  clear: both !important;
+  width: 100% !important;
+  margin-top: 3em !important;
+  margin-bottom: 1.5em !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  /* Darker black for headers */
+}
+
+/* Inline images within content */
+.prose figure {
+  display: block !important;
+  margin: 2em 0 !important;
+  width: 100% !important;
+}
+
+.prose figure img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.prose img {
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 1.5em auto !important;
+  border-radius: 0.5rem !important;
+}

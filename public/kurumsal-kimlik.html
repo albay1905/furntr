@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Furntr - Kurumsal Kimlik</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px;
+            color: #1a1a1a;
+            background: white;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #eee;
+            padding: 60px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            background: #fff;
+        }
+
+        .header {
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .logo-display {
+            font-size: 60px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -2px;
+            word-break: break-all;
+            line-height: 1.2;
+        }
+
+        .text-primary {
+            color: #E30A17;
+        }
+
+        .favicon-grid {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .favicon-item {
+            text-align: center;
+        }
+
+        .favicon-item img {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .color-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .color-card {
+            width: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+        }
+
+        .color-preview {
+            height: 100px;
+        }
+
+        .color-info {
+            padding: 15px;
+            background: #f9f9f9;
+        }
+
+        .color-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .color-hex {
+            font-family: monospace;
+            color: #666;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .logo-display {
+                font-size: 36px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .favicon-grid {
+                gap: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Kurumsal Kimlik</h1>
+            <span>Versiyon 1.0</span>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Logo</div>
+            <div class="logo-display">
+                HABER<span class="text-primary">FONÄ°</span>
+            </div>
+            <p style="margin-top: 20px; color: #666; font-size: 14px;">
+                Font: Inter / Style: Black Italic / Tracking: Tighter
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Favicon / Ä°kon</div>
+            <div class="favicon-grid">
+                <div class="favicon-item">
+                    <img src="/favicon.svg" alt="Favicon">
+                    <div>Orijinal</div>
+                </div>
+                <div class="favicon-item">
+                    <img src="/favicon.svg" alt="Favicon" style="background: #000; padding: 10px;">
+                    <div>Koyu Zemin</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Renk Paleti</div>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-preview" style="background-color: #E30A17;"></div>
+                    <div class="color-info">
+                        <span class="color-name">Primary Red</span>
+                        <span class="color-hex">#E30A17</span>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background-color: #1a1a1a;"></div>
+                    <div class="color-info">
+                        <span class="color-name">Black</span>
+                        <span class="color-hex">#1a1a1a</span>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-preview" style="background-color: #ffffff; border-bottom: 1px solid #eee;"></div>
+                    <div class="color-info">
+                        <span class="color-name">White</span>
+                        <span class="color-hex">#FFFFFF</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

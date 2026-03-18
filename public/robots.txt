@@ -1,0 +1,6 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://Furntr.com/sitemap.xml
+Sitemap: https://Furntr.com/sitemap-news.xml
+Sitemap: https://Furntr.com/rss.xml

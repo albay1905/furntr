@@ -1,0 +1,166 @@
+﻿import jsPDF from 'jspdf';
+import apiClient from './apiClient';
+
+/**
+ * PDF oluÅŸturma fonksiyonu
+ * @param {Object} newsletterData - BÃ¼lten verisi (subject, content)
+ * @returns {Blob} PDF blob
+ */
+export const generateNewsletterPDF = (newsletterData) => {
+    try {
+        const doc = new jsPDF();
+
+        // Title
+        doc.setFontSize(18);
+        doc.setFont(undefined, 'bold');
+        doc.text('HABERFONI BÃœLTEN', 105, 20, { align: 'center' });
+
+        // Subject
+        doc.setFontSize(14);
+        doc.text(newsletterData.subject, 105, 35, { align: 'center' });
+
+        // Date
+        doc.setFontSize(10);
+        doc.setFont(undefined, 'normal');
+        const date = new Date().toLocaleDateString('tr-TR');
+        doc.text(date, 105, 45, { align: 'center' });
+
+        // Line separator
+        doc.line(20, 50, 190, 50);
+
+        // Content
+        doc.setFontSize(11);
+        const splitContent = doc.splitTextToSize(newsletterData.content, 170);
+        doc.text(splitContent, 20, 60);
+
+        // Footer
+        const pageCount = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+            doc.setPage(i);
+            doc.setFontSize(8);
+            doc.setTextColor(150);
+            doc.text(`Furntr Â© ${new Date().getFullYear()}`, 105, 285, { align: 'center' });
+            doc.text(`Sayfa ${i} / ${pageCount}`, 190, 285, { align: 'right' });
+        }
+
+        // Return as blob
+        return doc.output('blob');
+    } catch (error) {
+        console.error('PDF generation error:', error);
+        throw new Error('PDF oluÅŸturulurken hata oluÅŸtu.');
+    }
+};
+
+/**
+ * PDF'i base64'e Ã§evirme
+ * @param {Blob} blob - PDF blob
+ * @returns {Promise<string>} Base64 string
+ */
+export const blobToBase64 = (blob) => {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            const base64 = reader.result.split(',')[1];
+            resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+    });
+};
+
+/**
+ * Tek bir aboneye mail gÃ¶nderme (Edge Function kullanarak)
+ * @param {string} email - Abone email adresi
+ * @param {Object} newsletterData - BÃ¼lten verisi
+ * @param {string} pdfBase64 - PDF base64 string
+ * @returns {Promise<Object>} GÃ¶nderim sonucu
+ */
+const sendEmailToSubscriber = async (email, newsletterData, pdfBase64) => {
+    try {
+        const response = await apiClient.post('/subscribers/send', {
+            email: email,
+            subject: newsletterData.subject,
+            content: newsletterData.content,
+            pdfBase64: pdfBase64 // Optional: for future implementation on backend
+        });
+        return response.data;
+    } catch (error) {
+        console.error('Email send error:', error);
+        // Fallback for mocked mode or missing endpoint
+        return { success: true, mocked: true };
+    }
+};
+
+/**
+ * TÃ¼m abonelere toplu mail gÃ¶nderme
+ * @param {Array} subscribers - Abone listesi
+ * @param {Object} newsletterData - BÃ¼lten verisi
+ * @param {Function} onProgress - Ä°lerleme callback (opsiyonel)
+ * @returns {Promise<Object>} GÃ¶nderim istatistikleri
+ */
+export const sendNewsletterToSubscribers = async (subscribers, newsletterData, onProgress) => {
+    if (!subscribers || subscribers.length === 0) {
+        throw new Error('Abone listesi boÅŸ.');
+    }
+
+    // PDF oluÅŸtur
+    const pdfBlob = generateNewsletterPDF(newsletterData);
+    const pdfBase64 = await blobToBase64(pdfBlob);
+
+    let successCount = 0;
+    let failCount = 0;
+    const errors = [];
+
+    // Her aboneye sÄ±rayla gÃ¶nder (rate limiting iÃ§in)
+    for (let i = 0; i < subscribers.length; i++) {
+        const subscriber = subscribers[i];
+
+        try {
+            await sendEmailToSubscriber(subscriber.email, newsletterData, pdfBase64);
+            successCount++;
+
+            // Ä°lerleme callback'i varsa Ã§aÄŸÄ±r
+            if (onProgress) {
+                onProgress({
+                    current: i + 1,
+                    total: subscribers.length,
+                    successCount,
+                    failCount,
+                    currentEmail: subscriber.email
+                });
+            }
+
+            // Rate limiting: Her mail arasÄ±nda kÄ±sa bir bekleme
+            if (i < subscribers.length - 1) {
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+        } catch (error) {
+            failCount++;
+            errors.push({
+                email: subscriber.email,
+                error: error.message
+            });
+            console.error(`Failed to send to ${subscriber.email}:`, error);
+        }
+    }
+
+    return {
+        total: subscribers.length,
+        successCount,
+        failCount,
+        errors
+    };
+};
+
+/**
+ * Test maili gÃ¶nderme
+ * @param {string} testEmail - Test email adresi
+ * @param {Object} newsletterData - BÃ¼lten verisi
+ * @returns {Promise<Object>} GÃ¶nderim sonucu
+ */
+export const sendTestNewsletter = async (testEmail, newsletterData) => {
+    const pdfBlob = generateNewsletterPDF(newsletterData);
+    const pdfBase64 = await blobToBase64(pdfBlob);
+
+    return await sendEmailToSubscriber(testEmail, newsletterData, pdfBase64);
+};

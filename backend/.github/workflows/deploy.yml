@@ -1,0 +1,28 @@
+﻿name: Backend Deploy
+
+on:
+  push:
+    branches: [ main ] # Veya projenizin ana dalÄ± hangisiyse
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            echo "--- Starting Deployment at $(date) ---"
+            cd /root/Furntr-backend || { echo "ERROR: Could not find /root/Furntr-backend directory"; exit 1; }
+            echo "Current Path: $(pwd)"
+            git pull origin main || { echo "ERROR: Git pull failed"; exit 1; }
+            
+            if command -v docker-compose &> /dev/null; then
+              docker-compose up -d --build backend
+            else
+              docker compose up -d --build backend
+            fi
+            echo "--- Deployment Finished Successfully ---"

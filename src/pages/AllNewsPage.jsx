@@ -1,0 +1,41 @@
+﻿import React, { useEffect } from 'react';
+import NewsCard from '../components/NewsCard';
+import { fetchNews } from '../services/api';
+import { mapNewsItem } from '../utils/mappers';
+import SEO from '../components/SEO';
+
+const AllNewsPage = () => {
+    const [allNews, setAllNews] = React.useState([]);
+
+    useEffect(() => {
+        const loadNews = async () => {
+            const data = await fetchNews();
+            if (Array.isArray(data)) {
+                setAllNews(data.map(mapNewsItem));
+            }
+        };
+        loadNews();
+        window.scrollTo(0, 0);
+    }, []);
+
+    return (
+        <div className="container mx-auto px-4 py-8">
+            <SEO
+                title="TÃ¼m Haberler"
+                description="Furntr'deki tÃ¼m gÃ¼ncel haberler, son dakika geliÅŸmeleri ve arÅŸiv."
+                url="/tum-haberler"
+            />
+            <h1 className="text-3xl font-bold text-gray-900 mb-8 border-l-4 border-primary pl-4">
+                TÃ¼m Haberler
+            </h1>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {allNews.map((news) => (
+                    <NewsCard key={news.id} news={news} />
+                ))}
+            </div>
+        </div>
+    );
+};
+
+export default AllNewsPage;
